@@ -10,6 +10,8 @@ public class Driver : MonoBehaviour
     [SerializeField] float boostSpeed = 10f;
     [SerializeField] float steerSpeed = 150f;
 
+
+
     [SerializeField] TMP_Text boostText;
 
     
