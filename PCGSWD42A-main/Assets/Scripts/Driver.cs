@@ -5,6 +5,7 @@ using TMPro;
 public class Driver : MonoBehaviour
 {
     bool boost = false;
+    int health = 100;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float regularSpeed = 5f;
     [SerializeField] float boostSpeed = 10f;
@@ -13,12 +14,13 @@ public class Driver : MonoBehaviour
 
 
     [SerializeField] TMP_Text boostText;
-    
+    [SerializeField] TMP_Text healthText;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         boostText.gameObject.SetActive(false);
+        healthText.text = "Driver Health: " + health;
     }
 
     // Update is called once per frame
@@ -71,6 +73,10 @@ public class Driver : MonoBehaviour
         moveSpeed = regularSpeed;
         boost = false;
         boostText.gameObject.SetActive(false);
+        health -= 10;
+
+        Debug.Log("counter" + health);
+        healthText.text = "Driver Health: " +health;
     }
 
 

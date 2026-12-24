@@ -4,6 +4,7 @@ public class Collisions : MonoBehaviour
 {
     bool hasPackage = false;
     int counter = 0;
+    
     [SerializeField] float destroyDelay = 0.3f;
 
     [SerializeField] AudioClip pickupSound;
@@ -11,6 +12,11 @@ public class Collisions : MonoBehaviour
     [SerializeField] AudioClip deliverySound;
     [SerializeField] [Range(0,1)] float deliveryVolume = 0.5f;
     [SerializeField] TMP_Text scoreText;
+
+    void Start()
+    {
+        scoreText.text = "Delivery Points :" + counter;
+    }
     void OnTriggerEnter2D(Collider2D collision)
     {
         if(collision.CompareTag("Pickup") && hasPackage == false)
