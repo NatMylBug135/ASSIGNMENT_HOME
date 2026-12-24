@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
+using UnityEngine.SceneManagement;
 public class Collisions : MonoBehaviour
 {
     bool hasPackage = false;
@@ -12,6 +14,7 @@ public class Collisions : MonoBehaviour
     [SerializeField] AudioClip deliverySound;
     [SerializeField] [Range(0,1)] float deliveryVolume = 0.5f;
     [SerializeField] TMP_Text scoreText;
+    [SerializeField] int totalPackages = 3;
 
     void Start()
     {
@@ -38,8 +41,16 @@ public class Collisions : MonoBehaviour
 
             Debug.Log("counter:" + counter);
             scoreText.text = "Delivery Points :" +counter;
+            if (counter == totalPackages)
+            {
+                StartCoroutine(WinGame());
+            }
         }
 
-       
+        IEnumerator WinGame()
+        {
+            yield return new WaitForSeconds(2f);
+            SceneManager.LoadScene("Win");
+        }
     }
 }
