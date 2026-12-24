@@ -76,6 +76,7 @@ public class Driver : MonoBehaviour
         boostText.gameObject.SetActive(false);
         health -= 10;
         StartCoroutine(Damage());
+
         Debug.Log("counter" + health);
         healthText.text = "Driver Health: " +health;
     }
