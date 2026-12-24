@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
-
+using System.Collections;
 public class Driver : MonoBehaviour
 {
     bool boost = false;
@@ -15,7 +15,8 @@ public class Driver : MonoBehaviour
 
     [SerializeField] TMP_Text boostText;
     [SerializeField] TMP_Text healthText;
-    
+    [SerializeField] SpriteRenderer driverSprite;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -74,10 +75,15 @@ public class Driver : MonoBehaviour
         boost = false;
         boostText.gameObject.SetActive(false);
         health -= 10;
-
+        StartCoroutine(Damage());
         Debug.Log("counter" + health);
         healthText.text = "Driver Health: " +health;
     }
-
+    IEnumerator Damage()
+    {
+        driverSprite.color = Color.red;
+        yield return new WaitForSeconds(0.5f);
+        driverSprite.color = Color.white;
+    }
 
 }

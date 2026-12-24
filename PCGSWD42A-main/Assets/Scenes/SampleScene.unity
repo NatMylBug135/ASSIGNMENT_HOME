@@ -487,6 +487,7 @@ MonoBehaviour:
   steerSpeed: 150
   boostText: {fileID: 1686140114}
   healthText: {fileID: 2081032076}
+  driverSprite: {fileID: 418852515}
 --- !u!4 &135431094
 Transform:
   m_ObjectHideFlags: 0
