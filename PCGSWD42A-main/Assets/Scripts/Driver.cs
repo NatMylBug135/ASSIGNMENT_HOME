@@ -66,6 +66,7 @@ public class Driver : MonoBehaviour
             boostText.gameObject.SetActive(true);
             moveSpeed = boostSpeed;
             Destroy(collision.gameObject);
+            StartCoroutine(SpeedBoost());
         }
     }
 
@@ -76,7 +77,6 @@ public class Driver : MonoBehaviour
         boostText.gameObject.SetActive(false);
         health -= 10;
         StartCoroutine(Damage());
-
         Debug.Log("counter" + health);
         healthText.text = "Driver Health: " +health;
     }
@@ -87,4 +87,12 @@ public class Driver : MonoBehaviour
         driverSprite.color = Color.white;
     }
 
+
+    IEnumerator SpeedBoost()
+    {
+        yield return new WaitForSeconds(5f);
+        moveSpeed = regularSpeed;
+        boost = false;
+        boostText.gameObject.SetActive(false);
+    }
 }
