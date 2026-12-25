@@ -22,6 +22,7 @@ public class Driver : MonoBehaviour
     {
         boostText.gameObject.SetActive(false);
         healthText.text = "Driver Health: " + health;
+        StartCoroutine(HealthRegen());
     }
 
     // Update is called once per frame
@@ -94,5 +95,19 @@ public class Driver : MonoBehaviour
         moveSpeed = regularSpeed;
         boost = false;
         boostText.gameObject.SetActive(false);
+    }
+    IEnumerator HealthRegen()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(10f);
+
+            if(health < 100)
+            {
+                health += 5;
+                health = Mathf.Min(health, 100);
+                healthText.text = "Driver Health: " + health;
+            }
+        }
     }
 }
