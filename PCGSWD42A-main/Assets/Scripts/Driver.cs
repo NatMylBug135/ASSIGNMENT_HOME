@@ -4,6 +4,11 @@ using TMPro;
 using System.Collections;
 public class Driver : MonoBehaviour
 {
+
+    bool foward = false;
+    bool reverse = false;
+    bool left = false;
+    bool right = false;
     bool boost = false;
     int health = 100;
     [SerializeField] float moveSpeed = 5f;
@@ -30,24 +35,24 @@ public class Driver : MonoBehaviour
     {
         float move = 0f;
         float steer = 0f;
-        
 
-        if (Keyboard.current.wKey.isPressed)
+
+        if (Keyboard.current?.wKey.isPressed == true || foward)
         {
             move = 1f;
         }
 
-        if (Keyboard.current.sKey.isPressed)
+        if (Keyboard.current?.sKey.isPressed == true || reverse)
         {
             move = -1f;
         }
 
-        if (Keyboard.current.aKey.isPressed)
+        if (Keyboard.current?.aKey.isPressed == true || left)
         {
             steer = 1f;
         }
 
-        if (Keyboard.current.dKey.isPressed)
+        if (Keyboard.current?.dKey.isPressed == true || right)
         {
             steer = -1f;
         }
@@ -61,7 +66,7 @@ public class Driver : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Boost")&& boost == false)
+        if (collision.CompareTag("Boost") && boost == false)
         {
             boost = true;
             boostText.gameObject.SetActive(true);
@@ -79,7 +84,7 @@ public class Driver : MonoBehaviour
         health -= 10;
         StartCoroutine(Damage());
         Debug.Log("counter" + health);
-        healthText.text = "Driver Health: " +health;
+        healthText.text = "Driver Health: " + health;
     }
     IEnumerator Damage()
     {
@@ -102,12 +107,52 @@ public class Driver : MonoBehaviour
         {
             yield return new WaitForSeconds(10f);
 
-            if(health < 100)
+            if (health < 100)
             {
                 health += 5;
                 health = Mathf.Min(health, 100);
                 healthText.text = "Driver Health: " + health;
             }
         }
+    }
+
+    public void FowardDown()
+    {
+        foward = true;
+    }
+
+    public void FowardUp()
+    {
+        foward = false;
+    }
+
+    public void ReverseDown()
+    {
+        reverse = true;
+    }
+
+    public void ReverseUp()
+    {
+        reverse = false;
+    }
+
+    public void LeftLeft()
+    {
+        left = true;
+    }
+
+    public void LeftRight()
+    {
+        left = false;
+    }
+
+    public void RightLeft()
+    {
+        right = false;
+    }
+
+    public void RightRight()
+    {
+        right = true;
     }
 }
